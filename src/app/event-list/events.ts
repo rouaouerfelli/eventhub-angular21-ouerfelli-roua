@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 export interface EventItem {
   id: number;
   title: string;
@@ -71,3 +72,4 @@ export const EVENTS: EventItem[] = [
     description: 'Une course de 5 km ouverte à tous les niveaux.',
   },
 ];
+export const FAVORITES = signal<number[]>([]);

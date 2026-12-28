@@ -1,7 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { EventCard } from '../event-card/event-card';
-import { EVENTS } from './events';
-
+import { EVENTS, FAVORITES } from './events';
 @Component({
   selector: 'app-event-list',
   imports: [EventCard],
@@ -10,7 +9,7 @@ import { EVENTS } from './events';
 })
 export class EventList {
   events = signal(EVENTS);
-  favorites = signal<number[]>([]);
+  favorites = FAVORITES;
   categories = ['Tous', 'Atelier', 'Conférence', 'Sport', 'Rencontre'];
   selectedCategory = signal('Tous');
 

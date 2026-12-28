@@ -1,4 +1,4 @@
-<div class="card h-100">
+   <div class="card h-100">
   <img [src]="event().imageUrl" [alt]="event().title" class="card-img-top">
   <div class="card-body">
     <span class="badge badge-primary">{{ event().category | uppercase }}</span>
@@ -9,12 +9,13 @@
     } @else {
       <p class="card-text">Prix : {{ event().price | currency: 'TND' : 'TND ' : '1.0-0' }}</p>
     }
-        <button (click)="onToggleFavorite()" [class.active]="isFavorite()" class="btn btn-outline-danger">
+    <button (click)="onToggleFavorite()" [class.active]="isFavorite()" class="btn btn-outline-danger">
       @if (isFavorite()) {
         ♥ Retirer des favoris
       } @else {
         ♡ Ajouter aux favoris
       }
     </button>
+    <a [routerLink]="['/events', event().id]" class="btn btn-link">Voir les détails</a>
   </div>
 </div>
