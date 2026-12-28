@@ -1,24 +1,24 @@
 <div class="container">
   @if (getEvent(); as event) {
-    <div class="row">
-      <div class="col-12 col-md-6 mb-4">
-        <img [src]="event.imageUrl" [alt]="event.title" class="img-fluid rounded">
+    <div class="row fiche">
+      <div class="col-12 col-md-6 p-0">
+        <img [src]="event.imageUrl" [alt]="event.title" class="photo">
       </div>
-      <div class="col-12 col-md-6">
-        <span class="badge badge-primary">{{ event.category | uppercase }}</span>
-        <h2>{{ event.title }}</h2>
+      <div class="col-12 col-md-6 p-4">
+        <p class="categorie">{{ event.category | uppercase }}</p>
+        <h2 class="titre-fiche">{{ event.title }}</h2>
         <p>{{ event.description }}</p>
-        <p>Date : {{ event.date | date: 'dd/MM/yyyy' }}</p>
-        <p>Lieu : {{ event.place }}</p>
+        <p><strong>Date :</strong> {{ event.date | date: 'dd/MM/yyyy' }}</p>
+        <p><strong>Lieu :</strong> {{ event.place }}</p>
         @if (event.price === 0) {
-          <p class="text-success">Gratuit</p>
+          <p class="gratuit">Gratuit</p>
         } @else {
-          <p>Prix : {{ event.price | currency: 'TND' : 'TND ' : '1.0-0' }}</p>
+          <p><strong>Prix :</strong> {{ event.price | currency: 'TND' : 'TND ' : '1.0-0' }}</p>
         }
       </div>
     </div>
   } @else {
     <p class="alert alert-warning">Aucun événement ne correspond à l'identifiant {{ id() }}.</p>
   }
-  <a class="btn btn-primary" routerLink="/events">Retour à la liste</a>
+  <a class="btn retour" routerLink="/events">Retour à la liste</a>
 </div>

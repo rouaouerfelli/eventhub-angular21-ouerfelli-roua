@@ -1,12 +1,14 @@
 <div class="container">
-  <h2>Liste des événements</h2>
-  <p>Nombre de favoris : {{ favorites().length }}</p>
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h2 class="titre-liste">Liste des événements</h2>
+    <p class="compteur">♥ Nombre de favoris : {{ favorites().length }}</p>
+  </div>
   <div class="mb-4">
     @for (category of categories; track category) {
       <button
         (click)="onSelectCategory(category)"
         [class.active]="selectedCategory() === category"
-        class="btn btn-outline-primary mr-2 mb-2">
+        class="btn filtre mr-2 mb-2">
         {{ category }}
       </button>
     }

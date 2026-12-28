@@ -1,25 +1,65 @@
-.card {
-  border-radius: 10px;
+.carte {
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 3px 12px rgba(20, 33, 61, 0.1);
   transition: transform 0.2s;
 }
 
-.card:hover {
-  transform: translateY(-4px);
+.carte:hover {
+  transform: translateY(-5px);
 }
 
-.card-img-top {
+.photo {
   height: 180px;
   object-fit: cover;
 }
 
-.card-title {
-  margin-top: 10px;
+.categorie {
+  margin-bottom: 5px;
+  color: #a65b00;
+  font-size: 0.8rem;
+  font-weight: bold;
 }
 
-@media (max-width: 576px) {
-  .btn {
-    width: 100%;
-  }
+.titre-carte {
+  color: #14213d;
+  font-weight: bold;
+}
+
+.infos {
+  margin-bottom: 8px;
+  color: #5c677d;
+}
+
+.prix {
+  color: #14213d;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.gratuit {
+  color: #2b7a3d;
+}
+
+.favori {
+  color: #c1121f;
+  border: 1px solid #c1121f;
+  border-radius: 8px;
+}
+
+.favori.active {
+  background-color: #c1121f;
+  color: white;
+}
+
+.details {
+  background-color: #14213d;
+  color: white;
+  border-radius: 8px;
+}
+
+.details:hover {
+  background-color: #263a66;
+  color: white;
 }

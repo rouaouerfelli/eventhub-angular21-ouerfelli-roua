@@ -1,16 +1,46 @@
+.entete {
+  padding-top: 30px;
+  background-color: #14213d;
+  color: white;
+}
+
 .titre {
-  margin: 20px 0;
-  color: #007bff;
+  margin: 0;
+  font-size: 2.6rem;
   font-weight: bold;
 }
 
+.slogan {
+  margin: 5px 0 20px;
+  color: #c9d1e3;
+}
+
+.lien {
+  padding: 12px 20px;
+  color: #c9d1e3;
+  border-bottom: 4px solid transparent;
+}
+
+.lien:hover {
+  color: white;
+}
+
+.lien.active {
+  color: white;
+  font-weight: bold;
+  border-bottom-color: #fca311;
+}
+
 @media (max-width: 576px) {
-  .titre {
-    font-size: 1.8rem;
+  .entete {
     text-align: center;
   }
 
-  .nav-tabs {
+  .titre {
+    font-size: 2rem;
+  }
+
+  .menu {
     justify-content: center;
   }
 }
