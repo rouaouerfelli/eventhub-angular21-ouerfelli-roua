@@ -1,3 +1,14 @@
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
 .card-img-top {
   height: 180px;
   object-fit: cover;
@@ -5,4 +16,10 @@
 
 .card-title {
   margin-top: 10px;
+}
+
+@media (max-width: 576px) {
+  .btn {
+    width: 100%;
+  }
 }

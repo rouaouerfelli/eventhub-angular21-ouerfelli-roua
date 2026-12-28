@@ -3,3 +3,14 @@
   color: #007bff;
   font-weight: bold;
 }
+
+@media (max-width: 576px) {
+  .titre {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .nav-tabs {
+    justify-content: center;
+  }
+}
