@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { CurrencyPipe, DatePipe, UpperCasePipe } from '@angular/common';
+import { EventItem } from '../event-list/events';
 
 @Component({
   selector: 'app-event-card',
-  imports: [],
+  imports: [DatePipe, CurrencyPipe, UpperCasePipe],
   templateUrl: './event-card.html',
   styleUrl: './event-card.css',
 })
-export class EventCard {}
+export class EventCard {
+  event = input.required<EventItem>();
+  isFavorite = input(false);
+  toggleFavorite = output<number>();
+
+  onToggleFavorite() {
+    this.toggleFavorite.emit(this.event().id);
+  }
+}

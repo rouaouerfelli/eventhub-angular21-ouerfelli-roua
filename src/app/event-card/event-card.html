@@ -1,1 +1,20 @@
-<p>event-card works!</p>
+<div class="card h-100">
+  <img [src]="event().imageUrl" [alt]="event().title" class="card-img-top">
+  <div class="card-body">
+    <span class="badge badge-primary">{{ event().category | uppercase }}</span>
+    <h5 class="card-title">{{ event().title }}</h5>
+    <p class="card-text">Date : {{ event().date | date: 'dd/MM/yyyy' }}</p>
+    @if (event().price === 0) {
+      <p class="card-text text-success">Gratuit</p>
+    } @else {
+      <p class="card-text">Prix : {{ event().price | currency: 'TND' : 'TND ' : '1.0-0' }}</p>
+    }
+        <button (click)="onToggleFavorite()" [class.active]="isFavorite()" class="btn btn-outline-danger">
+      @if (isFavorite()) {
+        ♥ Retirer des favoris
+      } @else {
+        ♡ Ajouter aux favoris
+      }
+    </button>
+  </div>
+</div>

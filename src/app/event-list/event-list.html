@@ -1,1 +1,26 @@
-<p>event-list works!</p>
+<div class="container">
+  <h2>Liste des événements</h2>
+  <p>Nombre de favoris : {{ favorites().length }}</p>
+  <div class="mb-4">
+    @for (category of categories; track category) {
+      <button
+        (click)="onSelectCategory(category)"
+        [class.active]="selectedCategory() === category"
+        class="btn btn-outline-primary mr-2 mb-2">
+        {{ category }}
+      </button>
+    }
+  </div>
+  <div class="row">
+    @for (event of getFilteredEvents(); track event.id) {
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <app-event-card
+          (toggleFavorite)="onToggleFavorite($event)"
+          [event]="event"
+          [isFavorite]="favorites().includes(event.id)"></app-event-card>
+      </div>
+    } @empty {
+      <p class="col-12">Aucun événement disponible</p>
+    }
+  </div>
+</div>
